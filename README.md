@@ -19,7 +19,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-[서비스 바로가기](https://k15d101.p.ssafy.io) · [시연 시나리오](exec/시연_시나리오.md) · [포팅 매뉴얼](exec/01_포팅매뉴얼.pdf)
+[서비스 주소(발표 기간 운영)](https://k15d101.p.ssafy.io) · [시연 시나리오](exec/시연_시나리오.md) · [포팅 매뉴얼](exec/01_포팅매뉴얼.pdf)
 
 </div>
 
@@ -46,8 +46,8 @@
 | --- | --- |
 | 서비스 | 유튜브 영상과 직접 올린 영상에 AI가 화면해설을 만들어 음성으로 들려주는 웹 서비스 |
 | 대상 | 화면낭독기를 쓰는 시각장애인, 저시력 사용자 |
-| 기간 | 2026.10 ~ 2026.11 (SSAFY 15기 자율 프로젝트) |
-| 주소 | https://k15d101.p.ssafy.io |
+| 기간 | 2026.10 ~ 2026.11 (삼성청년SW·AI아카데미 프로젝트) |
+| 주소 | https://k15d101.p.ssafy.io (발표 기간 운영) |
 
 **AudiSay가 하는 일**
 
@@ -296,7 +296,7 @@ docker compose -f infra/docker-compose.local.yml --env-file .env up -d   # 로�
 ### 1. Project Overview
 
 - 프로젝트명: AudiSay — 시각장애인을 위한 AI 영상 화면해설 서비스
-- 개발 기간: 2026.10.13 ~ 2026.11.18 (기획 포함, SSAFY 15기 2학기 자율 프로젝트)
+- 개발 기간: 2026.10.05 ~ 2026.11.18 (약 6주)
 - 팀 구성: 6명 (AI·백엔드 1(본인) · 백엔드 1 · AI 1 · 인프라·프론트 1 · 프론트 2)
 - 담당 역할: 백엔드·AI 팀원. 팀장은 따로 있습니다
 - GitHub: https://github.com/luster-woo/AudiSay
@@ -339,7 +339,7 @@ flowchart LR
 
 ### 5. Technical Challenges
 
-| Situation | Cause | Solution | Result |
+| 상황 | 원인 | 해결 | 결과 |
 |---|---|---|---|
 | 마지막 조각 이벤트가 동시에 오면 작업이 멈춤 | 두 트랜잭션이 서로 커밋 전 상태를 읽음 | 이벤트마다 작업 행 잠금 | 합치기 누락 30/100 → 0 (로컬, 이벤트 1,000개 동시) |
 | 브로커가 꺼져도 API는 202를 돌려줌 | 커밋 뒤 바로 발행해 실패하면 메시지가 사라짐 | Outbox, 발행 확인, 재발행 | 메시지 유실 50/50 → 0 (로컬, RabbitMQ 40초 중단) |

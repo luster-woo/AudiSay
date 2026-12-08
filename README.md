@@ -342,20 +342,22 @@ flowchart LR
 | 상황 | 원인 | 해결 | 결과 |
 |---|---|---|---|
 | 마지막 조각 이벤트가 동시에 오면 작업이 멈춤 | 두 트랜잭션이 서로 커밋 전 상태를 읽음 | 이벤트마다 작업 행 잠금 | 합치기 누락 30/100 → 0 (로컬, 이벤트 1,000개 동시) |
-| 브로커가 꺼져도 API는 202를 돌려줌 | 커밋 뒤 바로 발행해 실패하면 메시지가 사라짐 | Outbox, 발행 확인, 재발행 | 메시지 유실 50/50 → 0 (로컬, RabbitMQ 40초 중단) |
+| 브로커가 꺼져도 API는 202를 돌려줌 | 커밋 뒤 바로 발행해 실패하면 메시지가 사라짐 | Outbox, 발행 확인, 재발행 | 메시지 유실 50/50 → 0 (로컬, RabbitMQ 40초 중단 재현) |
 | 해설 조회가 느림 | N+1이 아니라 문장마다 하는 음성 주소 서명 | 서명 주소 캐시, gzip | p95 562ms → 61ms (로컬, 동시 30) |
 
 ### 6. Performance & Results
 
 | 항목 | 조건 | 값 |
 |---|---|---|
-| 챗봇 의도 분류 | 직접 만든 112문항 | 95.5% → 99.1%, 분류 비용 −77% |
-| 장면 찾기 | 98문항 | 정답 80% → 87%, LLM 비용 −58% |
+| 챗봇 의도 분류 | 직접 만든 112문항 | 95.5% → 99.1%(111/112), 그중 77.7%를 LLM 없이 처리, 분류 비용 −77% |
+| 장면 찾기 | 98문항(개발 45 + 확인용 53) | 정답 80% → 87%, LLM 비용 −58% |
 | 부분 실패 처리 | 로컬, 조각 실패율 10% 주입 | 작업 실패 67% → 13% |
 | 배포 서버 해설 조회 | EC2 4코어, 읽기 API만 | 초당 250건까지 여유, 300건이 한계 |
 | 인증 서류 OCR | 견본 24장 | 판정 24/24, 한 장 0.96초 |
 
-로컬 값은 PC 한 대에서 잰 것이고 실사용자 데이터는 없습니다.
+로컬 값은 PC 한 대에서 잰 것이고 실사용자 데이터는 없습니다. 비율은 직접 만든 평가 문항 기준입니다.
+
+대표 코드: [`OutboxRelay`](backend/src/main/java/com/audisay/global/messaging/outbox/OutboxRelay.java) · [`JobEventDeduplicator`](backend/src/main/java/com/audisay/domain/job/service/JobEventDeduplicator.java) · [`AudioUrlResolver`](backend/src/main/java/com/audisay/global/external/s3/AudioUrlResolver.java) · [`RuleIntentClassifier`](backend/src/main/java/com/audisay/domain/chat/intent/RuleIntentClassifier.java)
 
 ### 7. Retrospective
 
